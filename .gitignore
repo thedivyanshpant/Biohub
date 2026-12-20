@@ -118,3 +118,12 @@ venv.bak/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Local credentials, tooling and runtime state
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+.pytest_cache/
+.ruff_cache/
+.coverage

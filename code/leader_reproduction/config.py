@@ -8,7 +8,6 @@ Adapted for HPC paths instead of /kaggle/... paths.
 """
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 
@@ -228,7 +227,6 @@ def parse_config():
         "deepcenter_expected_epoch": int(env.get("BIOHUB_DEEPCENTER_EXPECTED_EPOCH", "0")),
         "deepcenter_gap_confirm_min_span_um": float(env.get("BIOHUB_DEEPCENTER_GAP_CONFIRM_MIN_SPAN_UM", "0")),
         "deepcenter_safe_div_threshold": float(env.get("BIOHUB_DEEPCENTER_SAFE_DIV_THRESHOLD", "0.12")),
-        "output_division_geometry_filter": env.get("BIOHUB_OUTPUT_DIVISION_GEOMETRY_FILTER", "0") != "0",
     }
 
 

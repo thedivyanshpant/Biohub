@@ -204,6 +204,8 @@ WORKING_DIR = Path("/kaggle/working") if Path("/kaggle/working").exists() else P
 WORKING_DIR.mkdir(parents=True, exist_ok=True)
 REPO_DIR = WORKING_DIR / "tracking_repo"
 SUBMISSION_PATH = WORKING_DIR / "submission.csv"
+RUN_STATS_PATH = WORKING_DIR / "run_stats.csv"
+EXPERIMENT_TAG = "selected_101_dual_seed_near_balanced_center_confirmed_synthetic_gap"
 print(f"WORKING  : {WORKING_DIR}")
 print(f"SUBMIT   : {SUBMISSION_PATH}")
 
@@ -1128,6 +1130,9 @@ with open(PROJECT_ROOT / "code/reverse_engineering/nb_cells/cell_05_code.py") as
 CELL_8_CODE = f"""# ==============================================================================
 # CELL 8: 11-Stage Post-Processing Pipeline & DeepCenter Veto Gate
 # ==============================================================================
+import csv
+import math
+
 try:
     from pathlib import Path
     import importlib.util

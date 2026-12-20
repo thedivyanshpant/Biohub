@@ -9,21 +9,25 @@ Usage:
     python code/baseline/run_baseline.py --dataset 44b6_0113de3b
 """
 
+import argparse
 import os
+import resource
 import sys
 import time
-import argparse
-import resource
-import yaml
+
 import numpy as np
 import pandas as pd
+import yaml
 
 # Add code directory to path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
+from baseline.evaluate_baseline import (
+    evaluate_multiple_datasets,
+    evaluate_single_dataset,
+)
 from baseline.notebook_baseline import process_volume
-from baseline.evaluate_baseline import evaluate_single_dataset, evaluate_multiple_datasets
 
 
 def get_peak_ram_mb():
@@ -58,12 +62,12 @@ def main():
         config = yaml.safe_load(f)
 
     project_root = os.environ.get("BIOHUB_ROOT", os.path.dirname(BASE_DIR))
-    test_dir = os.path.join(project_root, config["data"]["test_dir"]) if not os.path.isabs(config["data"]["test_dir"]) else config["data"]["test_dir"]
-    train_dir = os.path.join(project_root, config["data"]["train_dir"]) if not os.path.isabs(config["data"]["train_dir"]) else config["data"]["train_dir"]
+    test_dir = os.path.join(project_root, config["data"]["test_dir"])
+    train_dir = os.path.join(project_root, config["data"]["train_dir"])
     scale = tuple(config["algorithm"]["scale"])
     match_distance = config["evaluation"]["match_distance"]
-    sub_path = os.path.join(project_root, config["output"]["submission_path"]) if not os.path.isabs(config["output"]["submission_path"]) else config["output"]["submission_path"]
-    results_path = os.path.join(project_root, config["output"]["results_path"]) if not os.path.isabs(config["output"]["results_path"]) else config["output"]["results_path"]
+    sub_path = os.path.join(project_root, config["output"]["submission_path"])
+    results_path = os.path.join(project_root, config["output"]["results_path"])
 
     # Determine datasets to process
     if args.dataset:
@@ -244,8 +248,7 @@ def write_results_markdown(
     comb_score_str = f"{aggregated.score:.5f}" if aggregated else "N/A (Single dataset)"
     content = f"""# Biohub Baseline Reproduction Results
 
-**Environment**: `ML_DFT_V2` on IUAC Compute Cluster  
-**Hardware**: CPU Reference Execution (Cascade Lake, Node `rpgpu018`)  
+**Execution**: CPU baseline
 **Reference Notebook**: `cell-tracking-getting-started-w-nearest-neighbor.ipynb`  
 **Evaluation Specification**: Official RoyerLab / Kaggle Metric Evaluator  
 

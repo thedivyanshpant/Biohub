@@ -17,11 +17,11 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.distributed as dist
+import torch.nn as nn
+import yaml
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, DistributedSampler
-import yaml
 
 # Fix for PyTorch 2.7 SDPA CUDA kernel grid limit with T=2 and large spatial volume
 torch.backends.cuda.enable_flash_sdp(False)
@@ -37,19 +37,20 @@ EXP_DIR = PROJECT_ROOT / "experiments" / "model_c_seed42"
 sys.path.insert(0, str(REPO_DIR / "scripts"))
 sys.path.insert(0, str(REPO_DIR / "src"))
 
-from biohub_tracking.models import TemporalUNet3D
 from train_unet_transformer import (
-    UNetNodeTransformer,
-    load_dataset_windows,
+    _POS_EMBED_DIM,
+    DEFAULT_AUGMENTATIONS,
     FrameWindowDataset,
-    compute_detection_loss,
-    detect_and_match,
+    UNetNodeTransformer,
+    _evaluate_pair,
     build_matched_edge_targets,
     compute_batch_loss,
-    _evaluate_pair,
-    DEFAULT_AUGMENTATIONS,
-    _POS_EMBED_DIM,
+    compute_detection_loss,
+    detect_and_match,
+    load_dataset_windows,
 )
+
+from biohub_tracking.models import TemporalUNet3D
 
 
 class DDPUNetNodeTransformer(UNetNodeTransformer):
@@ -210,16 +211,15 @@ def main():
     args = parser.parse_args()
 
     # Setup distributed environment
-    world_size = int(os.environ.get("SLURM_NTASKS", 1))
-    rank = int(os.environ.get("SLURM_PROCID", 0))
-    local_rank = int(os.environ.get("SLURM_LOCALID", 0))
+    world_size = int(os.environ.get("WORLD_SIZE", os.environ.get("SLURM_NTASKS", 1)))
+    rank = int(os.environ.get("RANK", os.environ.get("SLURM_PROCID", 0)))
+    local_rank = int(os.environ.get("LOCAL_RANK", os.environ.get("SLURM_LOCALID", 0)))
     is_distributed = world_size > 1
 
     if is_distributed:
-        os.environ["MASTER_ADDR"] = "172.6.3.7"
-        os.environ["MASTER_PORT"] = args.master_port
-        os.environ["NCCL_IB_DISABLE"] = "0"
-        os.environ["NCCL_SOCKET_IFNAME"] = "ib0"
+        if not os.environ.get("MASTER_ADDR"):
+            raise ValueError("Set MASTER_ADDR to the rendezvous host for distributed training.")
+        os.environ.setdefault("MASTER_PORT", args.master_port)
         torch.cuda.set_device(local_rank)
         dist.init_process_group(backend="nccl", rank=rank, world_size=world_size)
         device = torch.device(f"cuda:{local_rank}")

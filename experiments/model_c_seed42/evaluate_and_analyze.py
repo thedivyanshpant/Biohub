@@ -11,6 +11,7 @@ Across all 8 held-out validation volumes:
    '6bba_062c8d37', '6bba_07e24132', '6bba_085bf656', '6bba_09961292']
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -33,16 +34,17 @@ EXP_DIR = PROJECT_ROOT / "experiments" / "model_c_seed42"
 sys.path.insert(0, str(REPO_DIR / "scripts"))
 sys.path.insert(0, str(REPO_DIR / "src"))
 
-from biohub_tracking.models import TemporalUNet3D
 from train_unet_transformer import (
-    UNetNodeTransformer,
+    _POS_EMBED_DIM,
     FrameWindowDataset,
-    detect_and_match,
+    UNetNodeTransformer,
+    _evaluate_pair,
     build_matched_edge_targets,
     compute_loss,
-    _evaluate_pair,
-    _POS_EMBED_DIM,
+    detect_and_match,
 )
+
+from biohub_tracking.models import TemporalUNet3D
 
 
 def load_model(weights_path: Path, device: torch.device) -> UNetNodeTransformer:

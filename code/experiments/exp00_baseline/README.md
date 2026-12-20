@@ -37,15 +37,12 @@ exp00_baseline/
 ## How to Reproduce
 
 ### Environment Setup
-Run within the `ML_DFT_V2` Conda environment, including the cluster's `sweets` packages for Zarr v3 support:
-```bash
-export PYTHONPATH="/home/apps/MLDL/DL-CondaPy3.10/envs/sweets/lib/python3.11/site-packages:$PYTHONPATH"
-```
+Use the [baseline environment](../../../README.md#installation-and-usage).
 
 ### Execution
-Run the pipeline from the project root or experiment directory:
+Run the pipeline from the project root:
 ```bash
-python /scratch/deepanthpcu/Biohub/code/experiments/exp00_baseline/run.py
+python code/experiments/exp00_baseline/run.py
 ```
 
 ---

@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-A comprehensive architectural and algorithmic audit of the uploaded competition notebook [`biohub-geometric-fusion.ipynb`](file:///scratch/deepanthpcu/Biohub/code/Example%20notebook/biohub-geometric-fusion.ipynb) was conducted. This notebook represents the state-of-the-art methodology in the *Biohub — Cell Tracking During Development* competition, achieving an authoritative public Leaderboard score of **0.939** (with an extended post-processing configuration reaching **0.9530** on held-out validation).
+A comprehensive architectural and algorithmic audit of the uploaded competition notebook [`biohub-geometric-fusion.ipynb`](../../notebooks/reference/biohub-geometric-fusion.ipynb) was conducted. This notebook represents the state-of-the-art methodology in the *Biohub — Cell Tracking During Development* competition, achieving an authoritative public Leaderboard score of **0.939** (with an extended post-processing configuration reaching **0.9530** on held-out validation).
 
 ### Key Findings:
 1. **Nature of the Solution**: The solution is **NOT** an end-to-end black-box model, nor is it a naive detector followed by simple Hungarian distance matching. It is a **multi-tier neural-symbolic hybrid tracking engine** that strategically couples:
@@ -196,7 +196,7 @@ flowchart TD
 While `biohub-geometric-fusion.ipynb` is an inference and post-processing evaluation notebook, it references the training script `scripts/train_unet_transformer.py` inside `pilkwang/biohub-tracking-support-pack-50ep-v1`.
 
 ### 5.1 Training Data & Supervision
-- **Training Samples**: 199 training videos from `/scratch/deepanthpcu/Biohub/database/train/`.
+- **Training Samples**: 199 training videos from `database/train/`.
 - **Ground Truth Format**: Directed lineage graphs stored in `.geff` format with node coordinates $(t, z, y, x)$ and directed lineage edges $(u, v)$.
 - **Temporal Window Sampling**:
   - Randomly crops temporal pairs $W=2$ (consecutive frames $t$ and $t+1$).
@@ -352,7 +352,7 @@ In the top notebook, `add_safe_divisions_postlink` explicitly reconstructs cytok
 | **DeepCenter 3D U-Net Architecture** | **AVAILABLE LOCALLY** | Architecture fully defined in PyTorch in `cell_05_code.py` (lines 221–270)! |
 | **Bidirectional Harmonic Fusion Math** | **AVAILABLE LOCALLY** | Fully extracted from `cell_04_code.py`! |
 | **Dual-Seed Consensus Blending Math** | **AVAILABLE LOCALLY** | Fully extracted from `cell_04_code.py`! |
-| **Training Labels & Raw Zarr Data** | **AVAILABLE LOCALLY** | All 199 training Zarr + GEFF pairs intact in `/scratch/deepanthpcu/Biohub/database/train/`! |
+| **Training Labels & Raw Zarr Data** | **AVAILABLE LOCALLY** | All 199 training Zarr + GEFF pairs intact in `database/train/`! |
 | **Pretrained Weights Files** | **DOWNLOADABLE PUBLICLY** | Hosted as public Kaggle datasets under user `pilkwang` |
 | **Model Training Pipeline** | **REQUIRES TRAINING** | The architecture and training principles are completely reverse-engineered; training can be launched on our 4× A100 GPUs |
 
@@ -371,7 +371,7 @@ Because the architecture operates with spatial pooling $(1, 4, 4)$ downsampling:
   - Processing a $W=2$ temporal pair at $64^3$ takes $\approx 45\ \text{ms}$ on an A100.
   - A full 50-epoch training run over the 199 training datasets ($\approx 20,000$ frame pairs) will require only **$\approx 3.5 - 4.5$ hours** across 4× A100s.
 - **Storage Feasibility**:
-  - Fast NVMe/Lustre scratch filesystem (`/scratch/deepanthpcu/Biohub`) delivers $>2.5\ \text{GB/s}$ read bandwidth, completely eliminating I/O bottlenecks.
+  - Fast NVMe/Lustre scratch filesystem (`repository root`) delivers $>2.5\ \text{GB/s}$ read bandwidth, completely eliminating I/O bottlenecks.
 
 ---
 

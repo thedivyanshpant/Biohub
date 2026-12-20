@@ -11,11 +11,11 @@
 
 ## 1. Executive Summary & Success Criteria Checklist
 
-The objective was to completely reproduce the uploaded top competition notebook (`biohub-geometric-fusion.ipynb`, reported public LB ≈ 0.939, local validation ≈ 0.953) as a faithful, runnable HPC pipeline under `/scratch/deepanthpcu/Biohub/code/leader_reproduction/`, without altering any architecture, thresholds, or heuristics.
+The objective was to completely reproduce the uploaded top competition notebook (`biohub-geometric-fusion.ipynb`, reported public LB ≈ 0.939, local validation ≈ 0.953) as a faithful, runnable HPC pipeline under `code/leader_reproduction/`, without altering any architecture, thresholds, or heuristics.
 
 | Criterion | Target | Actual Result | Status |
 | :--- | :--- | :--- | :--- |
-| **1. Runnable HPC Pipeline** | Single executable command | `python -m leader_reproduction.run` | **VERIFIED (Exit 0)** |
+| **1. Runnable HPC Pipeline** | Single executable command | `PYTHONPATH=code python -m leader_reproduction.run` | **VERIFIED (Exit 0)** |
 | **2. Original Checkpoints** | 3 Kaggle artifact packages | All 3 downloaded & SHA256 verified | **VERIFIED (0 errors)** |
 | **3. Complete Inference** | D4 8-way TTA + Dual-Seed + ILP | Executed across 4 test volumes on 2× A100 | **VERIFIED (3.02 min)** |
 | **4. Valid Submission CSV** | Match Kaggle spec, 0 dangling edges | 241,213 rows (122,760 nodes, 118,453 edges) | **VERIFIED (Contiguous IDs)** |
@@ -127,7 +127,7 @@ flowchart TD
 
 ## 7. Submission CSV Verification
 
-The produced submission file at `/scratch/deepanthpcu/Biohub/code/leader_reproduction/working/submission.csv` was subjected to strict integrity auditing:
+The produced submission file at `code/leader_reproduction/working/submission.csv` was subjected to strict integrity auditing:
 
 - **Total Rows:** 241,213 contiguous rows (`id`: 0 to 241,212)
 - **Node Rows:** 122,760 (`row_type == "node"`, non-negative `t, z, y, x`)

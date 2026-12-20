@@ -1,15 +1,9 @@
-"""
-run_ppsweep_4gpu.py — Master orchestrator for distributed 4-GPU PPSWEEP.
-
-Coordinates across:
-- rpgpu007: GPU 0 and GPU 1
-- rpgpu025: GPU 0 and GPU 1
-Total: 4 NVIDIA A100 80GB GPUs.
-"""
+"""Distribute the sweep across two hosts with two GPUs each."""
 from __future__ import annotations
 
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -21,7 +15,7 @@ PROJECT_CODE = Path(__file__).resolve().parent.parent
 if str(PROJECT_CODE) not in sys.path:
     sys.path.insert(0, str(PROJECT_CODE))
 
-from leader_reproduction import config, postprocess, evaluate
+from leader_reproduction import config, evaluate, postprocess
 
 WORKING_DIR = config.WORKING_DIR
 
@@ -34,10 +28,10 @@ ALL_24_CANDIDATES = [
 
 # Partition 24 candidates across 4 GPUs
 SHARDS = [
-    {"worker_id": 0, "host": "rpgpu007", "gpu_id": 0, "candidates": ALL_24_CANDIDATES[0:6]},
-    {"worker_id": 1, "host": "rpgpu007", "gpu_id": 1, "candidates": ALL_24_CANDIDATES[6:12]},
-    {"worker_id": 2, "host": "rpgpu025", "gpu_id": 0, "candidates": ALL_24_CANDIDATES[12:18]},
-    {"worker_id": 3, "host": "rpgpu025", "gpu_id": 1, "candidates": ALL_24_CANDIDATES[18:24]},
+    {"worker_id": 0, "remote": False, "gpu_id": 0, "candidates": ALL_24_CANDIDATES[0:6]},
+    {"worker_id": 1, "remote": False, "gpu_id": 1, "candidates": ALL_24_CANDIDATES[6:12]},
+    {"worker_id": 2, "remote": True, "gpu_id": 0, "candidates": ALL_24_CANDIDATES[12:18]},
+    {"worker_id": 3, "remote": True, "gpu_id": 1, "candidates": ALL_24_CANDIDATES[18:24]},
 ]
 
 PYTHON_BIN = os.environ.get("PYTHON_BIN", sys.executable)
@@ -47,7 +41,8 @@ WORKER_SCRIPT = str(Path(__file__).parent / "ppsweep_worker.py")
 def main():
     print("=" * 78)
     print("DISTRIBUTED 4-GPU PPSWEEP ORCHESTRATOR")
-    print("Nodes: rpgpu007 (2 GPUs), rpgpu025 (2 GPUs)")
+    remote_host = os.environ["BIOHUB_SWEEP_REMOTE_HOST"]
+    print(f"Nodes: localhost (2 GPUs), {remote_host} (2 GPUs)")
     print("=" * 78)
 
     t0 = time.time()
@@ -56,7 +51,7 @@ def main():
 
     for shard in SHARDS:
         wid = shard["worker_id"]
-        host = shard["host"]
+        host = remote_host if shard["remote"] else "localhost"
         gpu = shard["gpu_id"]
         cand_str = ",".join(shard["candidates"])
         shard_out = str(WORKING_DIR / f"ppsweep_shard_{wid}.csv")
@@ -72,14 +67,13 @@ def main():
             "--shard-out", shard_out,
         ]
 
-        if host == "rpgpu007":
+        if not shard["remote"]:
             # Run directly on local node
-            print(f"[Master] Launching Worker {wid} locally on rpgpu007:GPU{gpu} ({len(shard['candidates'])} candidates)...")
+            print(f"[Master] Launching Worker {wid} locally on GPU{gpu} ({len(shard['candidates'])} candidates)...")
             p = subprocess.Popen(cmd, stdout=log_f, stderr=subprocess.STDOUT)
         else:
-            # Run via passwordless SSH on rpgpu025
             print(f"[Master] Launching Worker {wid} remotely on {host}:GPU{gpu} ({len(shard['candidates'])} candidates)...")
-            ssh_cmd = ["ssh", host, " ".join(cmd)]
+            ssh_cmd = ["ssh", host, shlex.join(cmd)]
             p = subprocess.Popen(ssh_cmd, stdout=log_f, stderr=subprocess.STDOUT)
 
         processes.append((wid, host, gpu, p))
@@ -158,7 +152,11 @@ def main():
     print(f"\n[Master] Positive candidates passing guards ({len(positive_labels)}): {positive_labels}")
 
     # Build and evaluate combo if >= 2 positive candidates
-    from leader_reproduction.ppsweep_worker import ALL_CANDIDATES, evaluate_config, load_raw_and_gt
+    from leader_reproduction.ppsweep_worker import (
+        ALL_CANDIDATES,
+        evaluate_config,
+        load_raw_and_gt,
+    )
     combo_label = ""
     combo_summary = None
     if len(positive_labels) >= 2:
@@ -231,7 +229,7 @@ def generate_report(report_path: Path, ranked: pd.DataFrame, base: dict, sel: di
 
 **Date:** September 22, 2026  
 **Status:** COMPLETE (Exit Code 0)  
-**Execution Topology:** Distributed across 4× NVIDIA A100 80GB GPUs (2 nodes: `rpgpu007`, `rpgpu025`)  
+**Execution Topology:** Four GPUs across two hosts
 
 ---
 

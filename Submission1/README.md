@@ -1,6 +1,6 @@
 # Biohub Cell Tracking — Submission 1 (Kaggle Offline Pipeline)
 
-This directory contains the self-contained, reproducible Kaggle Code Competition submission for the **Biohub Cell Tracking During Development** competition. It reproduces our validated **0.90017 benchmark pipeline** using an offline, resource-constrained architecture.
+This directory packages a Kaggle notebook for offline inference. The related dense-volume experiment recorded **0.90017** locally. [Experiment results](../experiments/dense_volume/RESULTS.csv)
 
 ---
 
@@ -9,7 +9,7 @@ This directory contains the self-contained, reproducible Kaggle Code Competition
 * **File:** [`notebook/submission1.ipynb`](notebook/submission1.ipynb)
 * **Target output:** `/kaggle/working/submission.csv`
 * **Format:** Jupyter Notebook (`nbformat` 4.5), strictly 11 sequential code cells.
-* **Execution limit:** Designed to complete comfortably within 7.5 hours (well under the 12-hour limit).
+* **Execution limit:** Historical runtime estimates are documented in the porting report.
 * **Internet access:** **DISABLED** (`internet = False`). Zero PyPI, Git, or external API calls.
 
 ---

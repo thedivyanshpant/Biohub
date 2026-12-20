@@ -3,7 +3,7 @@ run.py — Main orchestrator for the leader reproduction pipeline.
 
 Reproduces biohub-geometric-fusion.ipynb as a single runnable command:
 
-    conda run -n ML_DFT_V2 python -m leader_reproduction.run
+    PYTHONPATH=code python -m leader_reproduction.run
 
 Execution order (faithful to notebook cells):
   1. Set all environment variables (Cell 0)

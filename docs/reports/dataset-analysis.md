@@ -2,12 +2,12 @@
 
 **Date**: September 17, 2026  
 **Hardware Platform**: High-Performance Compute Cluster (IUAC) — 4 Dedicated Nodes (`rpgpu018`, `rpgpu022`, `rpgpu028`, `rpgpu030`), 8 × NVIDIA A100-PCIE-80GB GPUs, 192 CPU Cores, 720 GB System RAM  
-**Dataset Path**: `/scratch/deepanthpcu/Biohub/database` (199 Training Sets, 4 Public Test Volumes)  
+**Dataset Path**: `database` (199 Training Sets, 4 Public Test Volumes)
 **Associated Tables**:
-* [`train_dataset_statistics.csv`](file:///scratch/deepanthpcu/Biohub/code/train_dataset_statistics.csv) (203 rows: 199 train + 4 test)
-* [`cell_motion_statistics.csv`](file:///scratch/deepanthpcu/Biohub/code/cell_motion_statistics.csv) (131,010 tracked edge transitions)
-* [`division_statistics.csv`](file:///scratch/deepanthpcu/Biohub/code/division_statistics.csv) (154 mitotic division events)
-* [`detection_analysis.csv`](file:///scratch/deepanthpcu/Biohub/code/detection_analysis.csv) (Classical CV detector benchmarks across validation sets)
+* [`train_dataset_statistics.csv`](../../code/train_dataset_statistics.csv) (203 rows: 199 train + 4 test)
+* `cell_motion_statistics.csv` (generated separately) (131,010 tracked edge transitions)
+* [`division_statistics.csv`](../../code/division_statistics.csv) (154 mitotic division events)
+* [`detection_analysis.csv`](../../code/detection_analysis.csv) (Classical CV detector benchmarks across validation sets)
 
 ---
 

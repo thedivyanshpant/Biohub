@@ -1,7 +1,7 @@
 # Model C (Seed 42) Clean Reproduction & Diversity Report
 
 **Date:** 2026-09-24 22:07:44  
-**Experiment Directory:** `/scratch/deepanthpcu/Biohub/experiments/model_c_seed42`  
+**Experiment Directory:** `experiments/model_c_seed42`
 **Hardware Used:** 4x NVIDIA A100 80GB (2 nodes × 2 GPUs) via PyTorch DDP  
 **Training Setup:**
 - Architecture: TemporalUNet3D + SimpleNodeTransformer

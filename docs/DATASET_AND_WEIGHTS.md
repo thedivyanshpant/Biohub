@@ -25,7 +25,7 @@ database/
     ├── 6bba_05b6850b.zarr/
     ├── 6bba_05db0fb1.geff/
     ├── 6bba_05db0fb1.zarr/
-    └── ... (400+ training embryo volume pairs)
+    └── ... (199 training volume pairs in the archived analysis)
 ```
 
 ### Data Formats & Coordinate System
@@ -71,35 +71,14 @@ Due to file size constraints, large binary model checkpoints (`*.pth`, `*.pt`) a
 | **Model A (Primary 50ep)** | `thedivyanshpant/biohub-tracking-support-pack-50ep-v1` | `weights/unet_transformer/split_0/edge_predictor_best.pth` | 8.4 MB | `12f6881ee3620a831697ca098ff8f48e687a24225f4e048b538deec3562fe771` |
 | **Model B (Seed 314159)** | `thedivyanshpant/biohub-temporal-unet3d-seed314159-v1` | `weights/unet_transformer/split_0/edge_predictor_best.pth` | 8.4 MB | `9bac2fa0dadc4a6fc1899e0caf187f4b553e0a7cd90ba1261a68b35ffe9e305f` |
 | **DeepCenter Veto** | `thedivyanshpant/biohub-deepcenter-unet3d-center-prior-v1` | `weights/full_frame_center/best.pt` | 37.9 MB | `8040999a92f6b7bbd98fa8cf458141e045c0f9ad7c936bdb3b18e1f7edafe2a0` |
-| **Model C (Seed 42)** | Trained locally via DDP | `experiments/model_c_seed42/edge_predictor_best.pth` | 8.0 MB | Checksum recorded in experiment report |
+| **Model C (Seed 42)** | Trained locally via DDP | `experiments/model_c_seed42/best.pt` | 8.0 MB | Checksum recorded in experiment report |
 
-### Download Commands
+### Local reproduction layout
 
-Run the following commands from the repository root:
+Obtain the three datasets from the upstream publisher and unpack each full artifact into a directory named for its slug under `kaggle_artifacts/`. The local reproduction also reads the packaged source and manifests. The resource names in the submission notebook refer to its Kaggle mounts.
 
-```bash
-mkdir -p kaggle_artifacts && cd kaggle_artifacts
+- [Primary tracking support](https://www.kaggle.com/datasets/pilkwang/biohub-tracking-support-pack-50ep-v1)
+- [Secondary tracking model](https://www.kaggle.com/datasets/pilkwang/biohub-temporal-unet3d-seed314159-v1)
+- [DeepCenter prior](https://www.kaggle.com/datasets/pilkwang/biohub-deepcenter-unet3d-center-prior-v1)
 
-# 1. Download Model A (Support Pack)
-kaggle models instances versions download thedivyanshpant/biohub-tracking-support-pack-50ep-v1/PyTorch/default/1 --untar
-mv 1 biohub-tracking-support-pack-50ep-v1
-
-# 2. Download Model B (Seed 314159)
-kaggle models instances versions download thedivyanshpant/biohub-temporal-unet3d-seed314159-v1/PyTorch/default/1 --untar
-mv 1 biohub-temporal-unet3d-seed314159-v1
-
-# 3. Download DeepCenter 3D U-Net
-kaggle models instances versions download thedivyanshpant/biohub-deepcenter-unet3d-center-prior-v1/PyTorch/default/1 --untar
-mv 1 biohub-deepcenter-unet3d-center-prior-v1
-
-cd ..
-```
-
-### Checkpoint Verification
-
-You can verify the cryptographic integrity of all downloaded model checkpoints by running:
-
-```bash
-python3 Submission1/scripts/package_submission.py
-```
-This utility automatically validates file paths, sizes, and JSON schemas.
+The [artifact setup code](../code/leader_reproduction/setup_artifacts.py) checks the reproduction inputs against recorded digests. Model C is a separate local experiment.

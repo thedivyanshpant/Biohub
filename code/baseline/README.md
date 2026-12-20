@@ -57,11 +57,7 @@ Generated file `code/baseline/submission.csv` strictly adheres to Kaggle competi
 
 ## 5. Execution Instructions
 
-### Environment
-Run inside the `ML_DFT_V2` Conda environment on the compute cluster:
-```bash
-export PYTHONPATH="/home/apps/MLDL/DL-CondaPy3.10/envs/sweets/lib/python3.11/site-packages:$PYTHONPATH"
-```
+Use the environment in the [installation instructions](../../README.md#installation-and-usage).
 
 ### Full Validation Suite (All 4 Public Volumes)
 ```bash
@@ -77,14 +73,4 @@ python code/baseline/run_baseline.py --dataset 44b6_0113de3b
 
 ## 6. Baseline Performance Summary
 
-| Metric | Measured Baseline Score | Benchmark Target | Status |
-| :--- | :---: | :---: | :---: |
-| **Combined Score** | **0.04519** | **0.04519** | **EXACT REPRODUCTION** |
-| **Micro-Averaged Edge Jaccard** | **0.04132** | 0.04132 | Exact Match |
-| **Sample-Weighted Adjusted Edge Jaccard** | **0.04519** | 0.04519 | Exact Match |
-| **Division Jaccard** | **0.00000** | 0.00000 | Exact Match |
-| **Edge TP / FP / FN** | **89 / 27 / 2,038** | 89 / 27 / 2,038 | Exact Match |
-| **Total Runtime (4 Volumes / 400 Frames)** | **~8.3 s** | < 15 s | Blazing Fast CPU |
-| **Throughput** | **~48 frames/second** | - | Pure CPU |
-| **Peak RAM** | **~1.05 GB** | - | Minimal Footprint |
-| **GPU Utilization** | **0%** | - | Pure CPU Reference |
+The four-volume run recorded a combined score of **0.04462**. [Baseline results](BASELINE_RESULTS.md)

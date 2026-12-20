@@ -5,15 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "biohub-cell-tracking"
 version = "1.0.0"
-description = "Biohub 3D Cell Tracking During Development — SOTA Neural-Symbolic Hybrid Architecture (0.953 LB/Val)"
+description = "Biohub 3D Cell Tracking During Development — microscopy and lineage reconstruction"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [
-    { name = "Biohub 3D Cell Tracking Research Team" }
-]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -38,7 +34,13 @@ dependencies = [
     "tqdm>=4.66.0",
     "networkx>=3.2.1",
     "rustworkx>=0.14.0",
+    "dask[array]",
+    "geff>=1.1.1",
+    "tracksdata>=0.1.0rc6.dev3",
+    "ilpy>=0.5.1",
+    "pyscipopt>=5.0.0",
+    "imagecodecs>=2024.1.1",
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["kaggle_source/tracking_repo/src"]

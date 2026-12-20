@@ -24,6 +24,10 @@ else:
 
 WORKING_DIR.mkdir(parents=True, exist_ok=True)
 SUBMISSION_PATH = WORKING_DIR / "submission.csv"
+REPO_DIR = WORKING_DIR / "tracking_repo"
+METHOD = "unet_transformer"
+RUN_STATS_PATH = WORKING_DIR / "run_stats.csv"
+EXPERIMENT_TAG = "selected_101_dual_seed_near_balanced_center_confirmed_synthetic_gap"
 
 def set_all_env_vars():
     """Set all environment variables (incorporating base + ppsweep overrides)."""
